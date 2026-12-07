@@ -12,5 +12,4 @@ This chatbot answers common college questions like timings, library, wifi, exam,
 ## How to run
 python faq_chatbot.py
 
-## Output
-![Output](screenshots/output.png)
+![Output](Screenshot_20261207_152631.jpg)
