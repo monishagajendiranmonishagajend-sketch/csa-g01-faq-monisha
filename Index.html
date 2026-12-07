@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College FAQ Chatbot - Monisha</title>
+<style>
+body{font-family:sans-serif;background:#f0f2f5;margin:0;padding:15px}
+.box{max-width:500px;margin:auto;background:white;border-radius:15px;padding:15px;box-shadow:0 2px 10px #ccc}
+h2{text-align:center;color:#6a1b9a}
+#chat{height:350px;overflow-y:auto;border:1px solid #ddd;border-radius:10px;padding:10px;margin-bottom:10px}
+.bot{background:#ede7f6;padding:8px 10px;border-radius:10px;margin:5px 0}
+.user{background:#d1c4e9;padding:8px 10px;border-radius:10px;margin:5px 0;text-align:right}
+.row{display:flex;gap:5px}
+input{flex:1;padding:10px;border-radius:20px;border:1px solid #ccc}
+button{padding:10px 15px;border-radius:20px;border:none;background:#6a1b9a;color:white}
+.chips button{background:#eee;color:#333;margin:3px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🎓 College FAQ Chatbot</h2>
+<p style="text-align:center;font-size:13px">Group CS-G01 | Monisha</p>
+<div id="chat"><div class="bot">Hi! Ask me about timings, library, wifi, exam, fees, hostel, canteen. Type 'bye' to exit.</div></div>
+<div class="chips">
+<button onclick="ask('timings')">Timings</button>
+<button onclick="ask('library')">Library</button>
+<button onclick="ask('wifi')">WiFi</button>
+<button onclick="ask('fees')">Fees</button>
+<button onclick="ask('hostel')">Hostel</button>
+<button onclick="ask('canteen')">Canteen</button>
+</div><br>
+<div class="row"><input id="inp" placeholder="Type your question..."><button onclick="send()">Send</button></div>
+</div>
+<script>
+function reply(q){
+ q=q.toLowerCase();
+ if(q.includes('timing')||q.includes('time')) return "College timings: 9 AM to 4 PM";
+ if(q.includes('librar')) return "Library is open from 9 AM to 5 PM.";
+ if(q.includes('wifi')||q.includes('wi-fi')) return "Wi-Fi is available in the library and computer labs. Contact IT cell for password.";
+ if(q.includes('exam')) return "Exam timetable is available on the college notice board and website.";
+ if(q.includes('fee')) return "Fees can be paid online through the college portal or at the accounts office.";
+ if(q.includes('hostel')) return "Hostel rooms are available. Contact hostel warden for details.";
+ if(q.includes('canteen')||q.includes('food')) return "Canteen is open from 8:30 AM to 4:30 PM.";
+ if(q.includes('bye')||q.includes('thank')) return "Goodbye! Have a great day 😊";
+ return "Sorry, I don't know that. Try timings, library, wifi, exam, fees, hostel, canteen.";
+}
+function ask(t){document.getElementById('inp').value=t;send();}
+function send(){
+ let inp=document.getElementById('inp');let txt=inp.value.trim();if(!txt)return;
+ let chat=document.getElementById('chat');
+ chat.innerHTML+='<div class="user">'+txt+'</div>';
+ chat.innerHTML+='<div class="bot">'+reply(txt)+'</div>';
+ inp.value='';chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+</script>
+</body>
+</html>
